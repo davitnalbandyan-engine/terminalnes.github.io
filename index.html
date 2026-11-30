@@ -23,6 +23,14 @@
     <meta name="twitter:image" content="logo.png">
     
     <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/build/three.module.js",
+            "three/addons/": "./vendor/three/addons/"
+        }
+    }
+    </script>
 </head>
 <body>
     <header>
@@ -134,29 +142,50 @@
             </div>
         </section>
 
-        <section class="showcase-section">
-            <div class="showcase-grid">
-                <article class="showcase-card showcase-mechatronics">
-                    <div class="showcase-content">
-                        <div class="eyebrow">MECHATRONICS</div>
-                        <h2>Mechatronic Integration</h2>
-                        <a href="#capabilities" class="showcase-link">See our builds</a>
+        <section class="showcase-section" id="hardware-lab" aria-label="Interactive 3D Hardware Showcase">
+            <div class="showcase-stage" id="showcase-stage" data-active-assembly="mechatronics" data-explode="0" data-xray="false" data-spin="true" data-dock-collapsed="false">
+                <div class="showcase-canvas-host" id="showcase-canvas-host" data-testid="showcase-3d-canvas"></div>
+
+                <div class="showcase-fallback" id="showcase-fallback" hidden>
+                    <p>3D hardware preview requires WebGL. Explore our mechatronics, embedded NPU, and rapid UAV prototyping capabilities below.</p>
+                </div>
+
+                <div class="showcase-header-overlay">
+                    <p class="showcase-kicker" id="showcase-kicker">Mechatronics · 3-Axis EO/IR Gimbal</p>
+                    <h2 class="showcase-title" id="showcase-title">Mechatronic Integration</h2>
+                    <p class="showcase-description" id="showcase-description">CNC-machined titanium yokes, direct-drive brushless actuators, and stabilized dual-optic payloads engineered for low-jitter aerial tracking.</p>
+                    <p class="showcase-specs" id="showcase-specs">3-Axis Direct Drive · 0.01° Pointing Precision · Carbon + Ti-6Al-4V</p>
+                    <a href="#capabilities" class="showcase-link" id="showcase-cta">See our builds</a>
+                </div>
+
+                <div class="showcase-dock-wrap" id="showcase-dock">
+                    <button type="button" class="showcase-dock-toggle" id="showcase-dock-toggle" aria-expanded="true" aria-controls="showcase-dock-panel">Hide controls</button>
+                    <div class="showcase-dock-panel" id="showcase-dock-panel">
+                        <div class="showcase-tabs" role="tablist" aria-label="Hardware assemblies">
+                            <button type="button" role="tab" class="showcase-tab is-active" data-assembly-tab="mechatronics" aria-selected="true">Mechatronics</button>
+                            <button type="button" role="tab" class="showcase-tab" data-assembly-tab="embedded" aria-selected="false">Embedded Systems</button>
+                            <button type="button" role="tab" class="showcase-tab" data-assembly-tab="prototyping" aria-selected="false">Rapid R&amp;D</button>
+                        </div>
+
+                        <div class="showcase-divider" aria-hidden="true"></div>
+
+                        <label class="showcase-explode-control" for="showcase-explode-slider">
+                            <span class="showcase-control-label">Explode</span>
+                            <input type="range" id="showcase-explode-slider" min="0" max="100" value="0" step="1" aria-label="Exploded view separation">
+                            <span class="showcase-explode-value" id="showcase-explode-value">0%</span>
+                        </label>
+
+                        <div class="showcase-divider" aria-hidden="true"></div>
+
+                        <div class="showcase-tool-actions">
+                            <button type="button" class="showcase-tool-btn" id="showcase-xray-btn" aria-pressed="false">X-Ray</button>
+                            <button type="button" class="showcase-tool-btn is-active" id="showcase-spin-btn" aria-pressed="true">Spin</button>
+                            <button type="button" class="showcase-tool-btn showcase-icon-btn" id="showcase-zoom-out" aria-label="Zoom out">&minus;</button>
+                            <button type="button" class="showcase-tool-btn showcase-icon-btn" id="showcase-zoom-in" aria-label="Zoom in">+</button>
+                            <button type="button" class="showcase-tool-btn" id="showcase-reset-btn">Reset view</button>
+                        </div>
                     </div>
-                </article>
-                <article class="showcase-card showcase-embedded">
-                    <div class="showcase-content">
-                        <div class="eyebrow">EMBEDDED HARDWARE</div>
-                        <h2>Embedded Systems</h2>
-                        <a href="#capabilities" class="showcase-link">Explore firmware & hardware</a>
-                    </div>
-                </article>
-                <article class="showcase-card showcase-prototyping">
-                    <div class="showcase-content">
-                        <div class="eyebrow">RAPID PROTOTYPING</div>
-                        <h2>Rapid Hardware R&D</h2>
-                        <a href="#capabilities" class="showcase-link">Accelerate development</a>
-                    </div>
-                </article>
+                </div>
             </div>
         </section>
 
@@ -262,6 +291,7 @@
         <p>Connect with our engineering team to accelerate your hardware R&D, build your next prototype, or solve complex mechatronic challenges.</p>
         <p>&copy; 2026 Terminal NES</p>        <p><em>Terminal NES = Terminal Nalbandyan Engineering Solutions</em></p>    </footer>
     <script defer src="index.js"></script>
+    <script type="module" src="showcase3d.js"></script>
 </body>
 </html>
 

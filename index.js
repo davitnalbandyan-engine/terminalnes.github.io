@@ -131,4 +131,58 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     initVisionTabs();
+
+    function initCapabilitiesCardReveal() {
+        const capabilityCards = document.querySelectorAll('#capabilities .card');
+        if (!capabilityCards.length) return;
+
+        const prefersReducedMotion =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+            capabilityCards.forEach(card => {
+                card.dataset.revealed = 'true';
+            });
+            return;
+        }
+
+        const revealCard = (card, index) => {
+            if (card.classList.contains('card--revealed')) return;
+            card.classList.add('card--revealed');
+            card.dataset.revealed = 'true';
+            const settleDelay = 680 + index * 110;
+            window.setTimeout(() => {
+                card.classList.remove('card--reveal-ready');
+                card.classList.add('card--reveal-settled');
+            }, settleDelay);
+        };
+
+        capabilityCards.forEach(card => {
+            card.classList.add('card--reveal-ready');
+            card.dataset.revealed = 'false';
+        });
+
+        const cardObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const card = entry.target;
+                        const index = Array.prototype.indexOf.call(capabilityCards, card);
+                        revealCard(card, Math.max(0, index));
+                        observer.unobserve(card);
+                    }
+                });
+            },
+            {
+                root: null,
+                threshold: 0.16,
+                rootMargin: '0px 0px -40px 0px',
+            }
+        );
+
+        capabilityCards.forEach(card => cardObserver.observe(card));
+    }
+
+    initCapabilitiesCardReveal();
 });
