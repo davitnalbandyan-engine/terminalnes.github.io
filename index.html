@@ -22,12 +22,12 @@
     <meta name="twitter:description" content="Advanced hardware prototyping and mechatronics integration for Tech, UAV, AI, and Military applications.">
     <meta name="twitter:image" content="logo.png">
     
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=20261219">
     <script type="importmap">
     {
         "imports": {
-            "three": "./vendor/three/build/three.module.js",
-            "three/addons/": "./vendor/three/addons/"
+            "three": "./libs/three/three.module.js",
+            "three/addons/": "./libs/three/addons/"
         }
     }
     </script>
@@ -147,7 +147,11 @@
                 <div class="showcase-canvas-host" id="showcase-canvas-host" data-testid="showcase-3d-canvas"></div>
 
                 <div class="showcase-fallback" id="showcase-fallback" hidden>
-                    <p>3D hardware preview requires WebGL. Explore our mechatronics, embedded NPU, and rapid UAV prototyping capabilities below.</p>
+                    <div class="showcase-fallback-card">
+                        <p class="showcase-fallback-title">Interactive 3D Preview Unavailable</p>
+                        <p class="showcase-fallback-body">This hardware lab uses WebGL to render our 3-axis gimbal, edge NPU compute module, and autonomous UAV airframe. Explore our engineering capabilities below.</p>
+                        <a href="#capabilities" class="showcase-link">Explore capabilities</a>
+                    </div>
                 </div>
 
                 <div class="showcase-header-overlay">
@@ -290,8 +294,8 @@
 <footer class="footer">
         <p>Connect with our engineering team to accelerate your hardware R&D, build your next prototype, or solve complex mechatronic challenges.</p>
         <p>&copy; 2026 Terminal NES</p>        <p><em>Terminal NES = Terminal Nalbandyan Engineering Solutions</em></p>    </footer>
-    <script defer src="index.js"></script>
-    <script type="module" src="showcase3d.js"></script>
+    <script defer src="index.js?v=20261219"></script>
+    <script type="module" id="showcase-3d-script" src="showcase3d.js?v=20261219"></script>
 </body>
 </html>
 

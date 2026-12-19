@@ -119,18 +119,28 @@ function initShowcase3D() {
 
   syncDomFromState();
 
-  if (!supported) {
+  function showFallback() {
     if (fallbackEl) fallbackEl.hidden = false;
     stageEl.dataset.ready = 'fallback';
+  }
+
+  if (!supported) {
+    showFallback();
     return;
   }
 
   // Initialize Three.js WebGLRenderer with Software-WebGL Guard
-  const renderer = new THREE.WebGLRenderer({
-    antialias: !isSoftwareGl,
-    powerPreference: 'high-performance',
-    alpha: false,
-  });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      antialias: !isSoftwareGl,
+      powerPreference: 'high-performance',
+      alpha: false,
+    });
+  } catch {
+    showFallback();
+    return;
+  }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
@@ -586,6 +596,8 @@ function initShowcase3D() {
   // WebGL context loss safety
   renderer.domElement.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
+    renderBusy = false;
+    renderDirty = false;
     cancelAnimationFrame(frameId);
     clearTimeout(frameId);
     if (fallbackEl) fallbackEl.hidden = false;
@@ -593,6 +605,7 @@ function initShowcase3D() {
 
   renderer.domElement.addEventListener('webglcontextrestored', () => {
     if (fallbackEl) fallbackEl.hidden = true;
+    lastTimestamp = performance.now();
     requestRender();
   });
 

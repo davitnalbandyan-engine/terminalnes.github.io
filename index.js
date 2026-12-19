@@ -185,4 +185,26 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     initCapabilitiesCardReveal();
+
+    function initShowcaseSafetyGuard() {
+        const stageEl = document.getElementById('showcase-stage');
+        const fallbackEl = document.getElementById('showcase-fallback');
+        const moduleScript = document.getElementById('showcase-3d-script');
+        if (!stageEl || !fallbackEl) return;
+
+        const revealFallbackIfUnready = () => {
+            if (!stageEl.dataset.ready) {
+                fallbackEl.hidden = false;
+                stageEl.dataset.ready = 'fallback';
+            }
+        };
+
+        if (moduleScript) {
+            moduleScript.addEventListener('error', revealFallbackIfUnready, { once: true });
+        }
+
+        window.setTimeout(revealFallbackIfUnready, 6000);
+    }
+
+    initShowcaseSafetyGuard();
 });
